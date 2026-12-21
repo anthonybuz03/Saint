@@ -3,7 +3,6 @@ import requests
 import json
 import time
 
-# Exercise 10A - Reusable API function
 
 def fetch_data(url):
 
@@ -34,7 +33,6 @@ def fetch_data(url):
 
 url = "https://jsonplaceholder.typicode.com/posts/15"
 
-# Exercise 5 - Exception handling
 
 try:
     response = fetch_data(url)
@@ -53,29 +51,25 @@ try:
             print("Ticket ID:", ticket.get("id"))
             print("Customer ID:", customer_id)
             print("Ticket title:", ticket.get("title"))
-            # Exercise 7A - Construct customer URL
+            
 
             customer_url = f"https://jsonplaceholder.typicode.com/users/{customer_id}"
             print("Customer URL:", customer_url)
-            # Exercise 7B - Retrieve customer details
-
+           
             customer_response = fetch_data(customer_url)
 
             print("Customer status code:", customer_response.status_code)
 
-            # Exercise 7C - Validate customer response
 
             if customer_response.status_code == 200:
 
                 customer = customer_response.json()
 
-                # Exercise 8A - Extract customer information
 
                 returned_customer_id = customer.get("id")
                 customer_name = customer.get("name")
                 customer_email = customer.get("email")
 
-                # Exercise 8B - Validate customer identity
 
                 if returned_customer_id == customer_id:
                     print("Customer ID matches requested ID")
@@ -83,7 +77,6 @@ try:
                     print("Customer name:", customer_name)
                     print("Customer email:", customer_email)
 
-                    # Exercise 9A - Combine ticket and customer data
 
                     combined_data = {
                         "ticket_id": ticket.get("id"),
@@ -95,7 +88,6 @@ try:
 
                     print("Combined data:", combined_data)
 
-                    # Exercise 9B - Convert dictionary into JSON
 
                     json_payload = json.dumps(combined_data, indent=4)
 
@@ -116,5 +108,4 @@ try:
         print("Failed to retrieve support ticket")
 
 except requests.RequestException as error:
-    # Print an error message
     print("Error occurred while retrieving support ticket:", error)
