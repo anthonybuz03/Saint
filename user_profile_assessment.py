@@ -7,7 +7,6 @@ def fetch_data(url):
     for attempt in range(1, 4):
         try:
             print("Attempt:", attempt)
-            raise requests.Timeout("Simulated timeout")
             response = requests.get(url, timeout=10)
             return response
         except requests.Timeout:
