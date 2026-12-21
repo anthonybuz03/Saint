@@ -185,3 +185,90 @@ API Integration, and Intelligent Business Workflows.
 ## License
 
 MIT License
+
+## System Architecture
+
+### Project 1 — Customer Support Ticket Enrichment
+
+This workflow simulates an integration between a
+support ticket system and a customer database.
+It validates customer identifiers before combining
+records into a structured JSON payload.
+
+```mermaid
+flowchart TD
+    A[Start Automation] --> B[Retrieve Support Ticket]
+    B --> C{HTTP 200?}
+    C -->|No| X[Handle Error]
+    C -->|Yes| D[Extract Customer ID]
+    D --> E{Valid Customer ID?}
+    E -->|No| X
+    E -->|Yes| F[Retrieve Customer Profile]
+    F --> G{HTTP 200?}
+    G -->|No| X
+    G -->|Yes| H{Customer IDs Match?}
+    H -->|No| X
+    H -->|Yes| I[Combine Ticket and Customer Data]
+    I --> J[Generate JSON Payload]
+    J --> K[Complete]
+```
+
+### Project 2 — Customer Profile Validation
+
+This workflow retrieves customer information,
+validates required data, and transforms the
+response into a structured JSON object.
+
+```mermaid
+flowchart TD
+    A[Start Automation] --> B[Retrieve User Profile]
+    B --> C{HTTP 200?}
+    C -->|No| X[Handle Error]
+    C -->|Yes| D[Extract User Information]
+    D --> E{Valid User ID?}
+    E -->|No| X
+    E -->|Yes| F{Nonempty Email String?}
+    F -->|No| X
+    F -->|Yes| G[Build Structured Dictionary]
+    G --> H[Serialize to JSON]
+    H --> I[Complete]
+```
+
+### Shared Retry Mechanism
+
+Both projects implement bounded timeout retries
+with exponential backoff.
+
+```mermaid
+flowchart TD
+    A[Send API Request] --> B{Timeout?}
+    B -->|No| C[Return HTTP Response]
+    B -->|Yes| D{Third Attempt?}
+    D -->|Yes| E[Raise Exception]
+    D -->|No| F[Calculate Backoff Delay]
+    F --> G[Wait]
+    G --> A
+```
+
+## Testing and Example Outputs
+
+- [Testing Documentation](docs/TESTING.md)
+- [Support Ticket Example](examples/support_ticket_output.json)
+- [Customer Profile Example](examples/customer_profile_output.json)
+
+## Future Enhancements
+
+- Automated unit testing with pytest
+- Continuous integration using GitHub Actions
+- Structured application logging
+- Configurable API endpoints
+- Environment variable management
+- Expanded response schema validation
+- LLM integration for intelligent data processing
+
+## Data Privacy
+
+All projects use fictional data provided by
+JSONPlaceholder. No proprietary employer data,
+production credentials, or real customer records
+are included.
