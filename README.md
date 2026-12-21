@@ -125,6 +125,47 @@ These are personal, enterprise-inspired portfolio projects developed through han
 
 JSONPlaceholder provides simulated data for development and testing. No proprietary company information or real customer records are used.
 
+## Installation and Usage
+
+### Prerequisites
+
+- Python 3.10 or newer
+- Git
+- Internet connection
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/anthonybuz03/Saint.git
+cd Saint
+```
+
+### 2. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+### 3. Install dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### 4. Run Customer Support Ticket Enrichment
+
+```powershell
+.\.venv\Scripts\python.exe support_ticket_api.py
+```
+
+### 5. Run Customer Profile Validation
+
+```powershell
+.\.venv\Scripts\python.exe user_profile_assessment.py
+```
+
+Both projects use the JSONPlaceholder REST API for simulated customer data. No API keys or authentication credentials are required.
+
 ## Future Enhancements
 
 - Automated unit and integration testing
