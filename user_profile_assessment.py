@@ -1,4 +1,4 @@
-# 1. Import necessary libraries
+
 import requests
 import json
 import time
@@ -20,19 +20,15 @@ def fetch_data(url):
 
 
 try:
-    # 4. Define API endpoint
     url = "https://jsonplaceholder.typicode.com/users/3"
 
-    # 5. Call the API and check the status code
     response = fetch_data(url)
     if response.status_code != 200:
         print("Error fetching user data")
         raise RuntimeError("Unexpected status code: " + str(response.status_code))
 
-    # 6. Extract user information
     user_data = response.json()
 
-    # 7. Validate user ID and email
     user_id = user_data.get("id")
     email = user_data.get("email")
 
@@ -42,7 +38,6 @@ try:
     if not isinstance(email, str) or not email.strip():
         raise ValueError("Invalid email")
 
-    # 8. Create a combined dictionary
     combined_data = {
         "user_id": user_id,
         "name": user_data.get("name"),
@@ -50,11 +45,9 @@ try:
         "email": email
     }
 
-    # 9. Convert dictionary into JSON and print
     json_data = json.dumps(combined_data, indent=4)
     print(json_data)
 
-# 10. Handle exceptions
 except requests.RequestException as e:
     print("API error:", e)
 
