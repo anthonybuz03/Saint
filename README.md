@@ -454,6 +454,48 @@ Focus: AI Automation Engineering, AI Operations Engineering, API Integration, Ag
 
 [GitHub Profile](https://github.com/anthonybuz03)
 
+## Cybersecurity Incident Processing Pipeline
+
+A six-stage simulated agent pipeline for cybersecurity
+incident classification, evidence evaluation, confidence
+scoring, and escalation recommendations.
+
+### Engineering Capabilities
+
+- Sequential agent orchestration
+- Six dedicated validation layers
+- Structured JSON processing
+- Deterministic business-rule enforcement
+- Cross-stage data integrity protection
+- Stage-level failure isolation
+- Bounded retries with exponential backoff
+- Human-review recommendation routing
+- Manual fault injection and negative testing
+
+### Verified Testing Results
+
+- 11 documented manual test scenarios
+- Successful recovery from transient validation failures
+- Controlled termination after retry exhaustion
+- Prevention of invalid downstream execution
+- Detection of unauthorized field modifications
+
+### Project Resources
+
+- [Project Documentation](incident_pipeline/README.md)
+- [Source Code](incident_pipeline/incident_pipeline.py)
+- [Testing and Validation](incident_pipeline/TESTING.md)
+
+### Run the Pipeline
+
+    python incident_pipeline/incident_pipeline.py
+
+This project is a deterministic Python simulation
+using fictional cybersecurity incident data.
+Live LLM integration, persistent checkpointing,
+and automated regression testing are planned
+future enhancements.
+
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
