@@ -495,6 +495,50 @@ using fictional cybersecurity incident data.
 Live LLM integration, persistent checkpointing,
 and automated regression testing are planned
 future enhancements.
+## JavaScript Reliable API Client
+
+A reusable Node.js HTTP client designed to demonstrate resilient API integration, defensive error handling, and automated software testing.
+
+### Engineering Capabilities
+
+- Asynchronous JavaScript and API request chaining
+- Reusable HTTP client architecture
+- Bounded retries with exponential backoff and jitter
+- Transient network error classification
+- HTTP 429 rate-limit handling
+- Retry-After support for seconds and HTTP dates
+- Request and response-body timeout handling
+- Malformed JSON detection
+- URL credential and query-string redaction in JSON parsing errors
+- Unread response-body cancellation
+- Process exit codes and stderr error reporting
+- Deterministic testing through dependency injection
+
+### Verified Testing Results
+
+| Test Suite | Result |
+|---|---|
+| Unit and regression tests | 37/37 passed |
+| Local-server integration tests | 6/6 passed |
+| Offline workflow checks | 6/6 passed |
+| Additional live API checks | 2/2 passed |
+| **Total** | **51/51 passed** |
+
+The project also includes deliberate regression checks to verify that removing safeguards causes automated tests to fail.
+
+### Project Resources
+
+- [Project Documentation](javascript/README.md)
+- [Reusable API Client](javascript/api_client.js)
+- [API Chaining Workflow](javascript/api_chaining.js)
+- [Reliable Fetch Workflow](javascript/reliable_fetch.js)
+- [Testing Documentation](javascript/tests/README.md)
+
+### Development Approach
+
+Developed through hands-on JavaScript implementation and Claude Code-assisted refactoring, with controlled change approvals, regression testing, integration testing, and documented engineering limitations.
+
+This project is an independent engineering implementation, not a deployed production service.
 
 ## License
 
