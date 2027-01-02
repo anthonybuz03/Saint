@@ -1,0 +1,24 @@
+# Virtual environments
+.venv/
+venv/
+
+# Local configuration and secrets (keep the safe template)
+.env
+.env.*
+!.env.example
+
+# Python build and cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

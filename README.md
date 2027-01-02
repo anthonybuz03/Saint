@@ -543,3 +543,48 @@ This project is an independent engineering implementation, not a deployed produc
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+
+## Local LLM Incident Classifier
+
+A locally hosted cybersecurity incident classification system built with Python, Ollama, Qwen3:8b, and Pydantic.
+
+### Engineering Capabilities
+
+- Local LLM inference
+- Strict JSON schema validation
+- Prompt injection screening and input normalization
+- Deterministic routing and human-review fallbacks
+- API retries, exponential backoff, and timeout handling
+- Structured logging and performance metrics
+- Automated unit and regression testing
+
+### Testing Results
+
+| Metric | Result |
+|---|---:|
+| Original automated tests | 14 |
+| Expanded automated tests | 89 |
+| Additional tests | 75 |
+| Tests passed | 89/89 |
+| Offline execution time | 0.391 seconds |
+
+### Observed Live LLM Performance
+
+| Metric | Result |
+|---|---:|
+| Model | Qwen3:8b |
+| Input tokens | 196 |
+| Output tokens | 50 |
+| Total duration | 7.44 seconds |
+| Generation throughput | 66.92 tokens/sec |
+
+Performance figures represent one observed local run, not a comprehensive benchmark.
+
+### Development Approach
+
+Hands-on guided development followed by a Claude Code-assisted security audit, reliability improvements, and expanded regression testing.
+
+This is an independent engineering portfolio project, not a production-deployed system. Model confidence is uncalibrated, prompt injection screening is heuristic, and passing automated tests does not establish model accuracy.
+
+[View Project Documentation](llm_integration/README.md) | [View Automated Tests](llm_integration/tests/)
